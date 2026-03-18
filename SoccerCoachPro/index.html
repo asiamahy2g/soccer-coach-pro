@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soccer Coach Pro</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1><i class="fas fa-futbol"></i> Soccer Coach Pro</h1>
+            <nav>
+                <button id="home-btn" class="nav-btn active"><i class="fas fa-home"></i> Home</button>
+                <button id="challenges-btn" class="nav-btn"><i class="fas fa-trophy"></i> Challenges</button>
+                <button id="record-btn" class="nav-btn"><i class="fas fa-video"></i> Record</button>
+                <button id="progress-btn" class="nav-btn"><i class="fas fa-chart-line"></i> Progress</button>
+                <button id="leaderboard-btn" class="nav-btn"><i class="fas fa-medal"></i> Leaderboard</button>
+            </nav>
+        </header>
+
+        <main>
+            <!-- Home Screen -->
+            <section id="home-screen" class="screen active">
+                <div class="welcome-container">
+                    <h2>Welcome to Soccer Coach Pro!</h2>
+                    <p>Track your soccer skills, join challenges, and win rewards.</p>
+                    
+                    <div class="feature-cards">
+                        <div class="feature-card">
+                            <i class="fas fa-trophy"></i>
+                            <h3>Weekly Challenges</h3>
+                            <p>Join weekly skill challenges set by your coach.</p>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-video"></i>
+                            <p>Record your performance using your device camera.</p>
+                            <h3>Performance Tracking</h3>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-chart-line"></i>
+                            <h3>Progress Monitoring</h3>
+                            <p>Track your improvement over time with detailed stats.</p>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-medal"></i>
+                            <h3>Rewards & Leaderboards</h3>
+                            <p>Compete with teammates and win exciting prizes.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="cta-container">
+                        <button id="get-started-btn" class="primary-btn">Get Started</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Challenges Screen -->
+            <section id="challenges-screen" class="screen">
+                <h2>Weekly Challenges</h2>
+                <div class="challenge-container">
+                    <div class="active-challenge">
+                        <div class="challenge-header">
+                            <h3>This Week's Challenge</h3>
+                            <span class="challenge-status">Active</span>
+                        </div>
+                        <div class="challenge-details">
+                            <h4>100 Keepy-Uppies Challenge</h4>
+                            <p>Complete 100 keepy-uppies in a single session by the end of the week.</p>
+                            <div class="challenge-meta">
+                                <span><i class="fas fa-calendar"></i> Ends in 5 days</span>
+                                <span><i class="fas fa-users"></i> 12 participants</span>
+                            </div>
+                            <div class="challenge-prizes">
+                                <h5>Prizes:</h5>
+                                <ul>
+                                    <li>🥇 Soccer Ball</li>
+                                    <li>🥈 Team Jersey</li>
+                                    <li>🥉 Water Bottle</li>
+                                </ul>
+                            </div>
+                            <button class="primary-btn join-challenge-btn">Join Challenge</button>
+                        </div>
+                    </div>
+                    
+                    <div class="upcoming-challenges">
+                        <h3>Upcoming Challenges</h3>
+                        <div class="challenge-card">
+                            <h4>Dribbling Speed Test</h4>
+                            <p>Dribble through a course as fast as possible.</p>
+                            <span class="challenge-date">Starts next week</span>
+                        </div>
+                        <div class="challenge-card">
+                            <h4>Shot Power Challenge</h4>
+                            <p>Measure your shot power and accuracy.</p>
+                            <span class="challenge-date">Starts in 2 weeks</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Record Screen -->
+            <section id="record-screen" class="screen">
+                <h2>Record Your Performance</h2>
+                <div class="record-container">
+                    <div class="camera-container">
+                        <video id="camera-feed" autoplay playsinline></video>
+                        <div class="camera-overlay">
+                            <div id="detection-box"></div>
+                            <div id="counter">0</div>
+                        </div>
+                        <div class="camera-controls">
+                            <button id="start-camera-btn" class="control-btn"><i class="fas fa-camera"></i> Start Camera</button>
+                            <button id="start-recording-btn" class="control-btn" disabled><i class="fas fa-record-vinyl"></i> Start Recording</button>
+                            <button id="stop-recording-btn" class="control-btn" disabled><i class="fas fa-stop"></i> Stop</button>
+                        </div>
+                    </div>
+                    <div class="performance-metrics">
+                        <h3>Performance Metrics</h3>
+                        <div class="metric">
+                            <span class="metric-label">Keepy-Uppies:</span>
+                            <span id="keepy-uppie-count" class="metric-value">0</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-label">Duration:</span>
+                            <span id="duration" class="metric-value">00:00</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-label">Best Streak:</span>
+                            <span id="best-streak" class="metric-value">0</span>
+                        </div>
+                        <button id="save-performance-btn" class="primary-btn" disabled>Save Performance</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Progress Screen -->
+            <section id="progress-screen" class="screen">
+                <h2>Your Progress</h2>
+                <div class="progress-container">
+                    <div class="progress-summary">
+                        <div class="summary-card">
+                            <h3>Weekly Progress</h3>
+                            <div class="progress-chart">
+                                <canvas id="weekly-progress-chart"></canvas>
+                            </div>
+                        </div>
+                        <div class="summary-card">
+                            <h3>Skills Breakdown</h3>
+                            <div class="skills-radar">
+                                <canvas id="skills-radar-chart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="recent-activities">
+                        <h3>Recent Activities</h3>
+                        <div class="activity-list">
+                            <div class="activity-item">
+                                <div class="activity-icon"><i class="fas fa-futbol"></i></div>
+                                <div class="activity-details">
+                                    <h4>Keepy-Uppie Practice</h4>
+                                    <p>You completed 78 keepy-uppies</p>
+                                    <span class="activity-time">2 days ago</span>
+                                </div>
+                            </div>
+                            <div class="activity-item">
+                                <div class="activity-icon"><i class="fas fa-running"></i></div>
+                                <div class="activity-details">
+                                    <h4>Dribbling Practice</h4>
+                                    <p>You completed a dribbling session</p>
+                                    <span class="activity-time">4 days ago</span>
+                                </div>
+                            </div>
+                            <div class="activity-item">
+                                <div class="activity-icon"><i class="fas fa-trophy"></i></div>
+                                <div class="activity-details">
+                                    <h4>Joined Challenge</h4>
+                                    <p>You joined the 100 Keepy-Uppies Challenge</p>
+                                    <span class="activity-time">1 week ago</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Leaderboard Screen -->
+            <section id="leaderboard-screen" class="screen">
+                <h2>Leaderboard</h2>
+                <div class="leaderboard-container">
+                    <div class="challenge-selector">
+                        <label for="challenge-select">Select Challenge:</label>
+                        <select id="challenge-select">
+                            <option value="keepy-uppie">100 Keepy-Uppies Challenge</option>
+                            <option value="dribbling">Dribbling Speed Test</option>
+                            <option value="shot-power">Shot Power Challenge</option>
+                        </select>
+                    </div>
+                    
+                    <div class="top-performers">
+                        <div class="performer second-place">
+                            <div class="position">2</div>
+                            <div class="performer-avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="performer-name">Emma</div>
+                            <div class="performer-score">85</div>
+                        </div>
+                        <div class="performer first-place">
+                            <div class="position">1</div>
+                            <div class="performer-avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="performer-name">Alex</div>
+                            <div class="performer-score">92</div>
+                        </div>
+                        <div class="performer third-place">
+                            <div class="position">3</div>
+                            <div class="performer-avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="performer-name">James</div>
+                            <div class="performer-score">79</div>
+                        </div>
+                    </div>
+                    
+                    <div class="leaderboard-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Rank</th>
+                                    <th>Name</th>
+                                    <th>Score</th>
+                                    <th>Progress</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>4</td>
+                                    <td>Sarah</td>
+                                    <td>72</td>
+                                    <td><div class="progress-bar"><div class="progress" style="width: 72%"></div></div></td>
+                                </tr>
+                                <tr>
+                                    <td>5</td>
+                                    <td>Michael</td>
+                                    <td>68</td>
+                                    <td><div class="progress-bar"><div class="progress" style="width: 68%"></div></div></td>
+                                </tr>
+                                <tr class="current-user">
+                                    <td>6</td>
+                                    <td>You</td>
+                                    <td>65</td>
+                                    <td><div class="progress-bar"><div class="progress" style="width: 65%"></div></div></td>
+                                </tr>
+                                <tr>
+                                    <td>7</td>
+                                    <td>David</td>
+                                    <td>61</td>
+                                    <td><div class="progress-bar"><div class="progress" style="width: 61%"></div></div></td>
+                                </tr>
+                                <tr>
+                                    <td>8</td>
+                                    <td>Olivia</td>
+                                    <td>58</td>
+                                    <td><div class="progress-bar"><div class="progress" style="width: 58%"></div></div></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 Soccer Coach Pro. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/camera.js"></script>
+    <script src="js/tracking.js"></script>
+</body>
+</html>

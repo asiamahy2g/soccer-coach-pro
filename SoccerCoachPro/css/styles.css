@@ -1,0 +1,641 @@
+/* Soccer Coach Pro - Main Stylesheet */
+
+/* Global Styles */
+:root {
+    --primary-color: #1e88e5;
+    --secondary-color: #43a047;
+    --accent-color: #ff9800;
+    --dark-color: #263238;
+    --light-color: #f5f5f5;
+    --success-color: #4caf50;
+    --warning-color: #ff9800;
+    --danger-color: #f44336;
+    --gray-color: #757575;
+    --light-gray-color: #e0e0e0;
+    --shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    --border-radius: 8px;
+    --transition: all 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: var(--dark-color);
+    background-color: var(--light-color);
+}
+
+.app-container {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    max-width: 1200px;
+    margin: 0 auto;
+    background-color: white;
+    box-shadow: var(--shadow);
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 600;
+    margin-bottom: 1rem;
+    color: var(--dark-color);
+}
+
+h1 {
+    font-size: 2rem;
+}
+
+h2 {
+    font-size: 1.75rem;
+    color: var(--primary-color);
+}
+
+h3 {
+    font-size: 1.5rem;
+}
+
+h4 {
+    font-size: 1.25rem;
+}
+
+p {
+    margin-bottom: 1rem;
+}
+
+/* Buttons */
+button {
+    cursor: pointer;
+    border: none;
+    border-radius: var(--border-radius);
+    padding: 0.5rem 1rem;
+    font-size: 1rem;
+    transition: var(--transition);
+}
+
+.primary-btn {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 0.75rem 1.5rem;
+    font-weight: 600;
+}
+
+.primary-btn:hover {
+    background-color: #1565c0;
+    transform: translateY(-2px);
+}
+
+.primary-btn:disabled {
+    background-color: var(--light-gray-color);
+    color: var(--gray-color);
+    cursor: not-allowed;
+    transform: none;
+}
+
+.control-btn {
+    background-color: var(--light-gray-color);
+    color: var(--dark-color);
+    margin-right: 0.5rem;
+}
+
+.control-btn:hover {
+    background-color: var(--gray-color);
+    color: white;
+}
+
+.control-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Header */
+header {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 1rem;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+header h1 {
+    color: white;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+}
+
+header h1 i {
+    margin-right: 0.5rem;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.nav-btn {
+    background-color: transparent;
+    color: white;
+    border-radius: var(--border-radius);
+    padding: 0.5rem 1rem;
+    opacity: 0.8;
+}
+
+.nav-btn:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    opacity: 1;
+}
+
+.nav-btn.active {
+    background-color: rgba(255, 255, 255, 0.2);
+    opacity: 1;
+    font-weight: 600;
+}
+
+.nav-btn i {
+    margin-right: 0.5rem;
+}
+
+/* Main Content */
+main {
+    flex: 1;
+    padding: 1rem;
+}
+
+.screen {
+    display: none;
+}
+
+.screen.active {
+    display: block;
+}
+
+/* Home Screen */
+.welcome-container {
+    text-align: center;
+    padding: 2rem 1rem;
+}
+
+.feature-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin: 2rem 0;
+}
+
+.feature-card {
+    background-color: white;
+    border-radius: var(--border-radius);
+    padding: 1.5rem;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+    text-align: center;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.feature-card i {
+    font-size: 2.5rem;
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+}
+
+.cta-container {
+    margin-top: 2rem;
+}
+
+/* Challenges Screen */
+.challenge-container {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+}
+
+.active-challenge {
+    background-color: white;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+}
+
+.challenge-header {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.challenge-status {
+    background-color: var(--success-color);
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.challenge-details {
+    padding: 1.5rem;
+}
+
+.challenge-meta {
+    display: flex;
+    gap: 1.5rem;
+    margin: 1rem 0;
+    color: var(--gray-color);
+}
+
+.challenge-meta span i {
+    margin-right: 0.5rem;
+}
+
+.challenge-prizes {
+    background-color: var(--light-color);
+    padding: 1rem;
+    border-radius: var(--border-radius);
+    margin: 1rem 0;
+}
+
+.challenge-prizes ul {
+    list-style-type: none;
+    margin-top: 0.5rem;
+}
+
+.challenge-prizes li {
+    margin-bottom: 0.5rem;
+}
+
+.upcoming-challenges {
+    margin-top: 1rem;
+}
+
+.challenge-card {
+    background-color: white;
+    border-radius: var(--border-radius);
+    padding: 1.5rem;
+    box-shadow: var(--shadow);
+    margin-bottom: 1rem;
+}
+
+.challenge-date {
+    display: block;
+    color: var(--gray-color);
+    font-size: 0.875rem;
+    margin-top: 0.5rem;
+}
+
+/* Record Screen */
+.record-container {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+}
+
+.camera-container {
+    background-color: var(--dark-color);
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    position: relative;
+}
+
+#camera-feed {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.camera-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+#detection-box {
+    position: absolute;
+    border: 2px solid var(--accent-color);
+    border-radius: 4px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+#counter {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background-color: rgba(0, 0, 0, 0.7);
+    color: white;
+    font-size: 2rem;
+    font-weight: bold;
+    padding: 0.5rem 1rem;
+    border-radius: var(--border-radius);
+}
+
+.camera-controls {
+    padding: 1rem;
+    display: flex;
+    justify-content: center;
+    background-color: var(--dark-color);
+}
+
+.performance-metrics {
+    background-color: white;
+    border-radius: var(--border-radius);
+    padding: 1.5rem;
+    box-shadow: var(--shadow);
+}
+
+.metric {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--light-gray-color);
+}
+
+.metric-label {
+    font-weight: 600;
+}
+
+.metric-value {
+    font-size: 1.25rem;
+    color: var(--primary-color);
+}
+
+#save-performance-btn {
+    margin-top: 1.5rem;
+    width: 100%;
+}
+
+/* Progress Screen */
+.progress-container {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+}
+
+.progress-summary {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+}
+
+.summary-card {
+    background-color: white;
+    border-radius: var(--border-radius);
+    padding: 1.5rem;
+    box-shadow: var(--shadow);
+}
+
+.progress-chart, .skills-radar {
+    height: 250px;
+    margin-top: 1rem;
+}
+
+.recent-activities {
+    background-color: white;
+    border-radius: var(--border-radius);
+    padding: 1.5rem;
+    box-shadow: var(--shadow);
+}
+
+.activity-list {
+    margin-top: 1rem;
+}
+
+.activity-item {
+    display: flex;
+    align-items: center;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--light-gray-color);
+}
+
+.activity-icon {
+    background-color: var(--light-color);
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 1rem;
+}
+
+.activity-icon i {
+    font-size: 1.5rem;
+    color: var(--primary-color);
+}
+
+.activity-details h4 {
+    margin-bottom: 0.25rem;
+}
+
+.activity-details p {
+    margin-bottom: 0.25rem;
+    color: var(--gray-color);
+}
+
+.activity-time {
+    font-size: 0.875rem;
+    color: var(--gray-color);
+}
+
+/* Leaderboard Screen */
+.leaderboard-container {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+}
+
+.challenge-selector {
+    margin-bottom: 1rem;
+}
+
+.challenge-selector select {
+    width: 100%;
+    padding: 0.75rem;
+    border-radius: var(--border-radius);
+    border: 1px solid var(--light-gray-color);
+    font-size: 1rem;
+}
+
+.top-performers {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 1.5rem;
+    margin: 2rem 0;
+}
+
+.performer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+}
+
+.position {
+    position: absolute;
+    top: -15px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background-color: var(--dark-color);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+.performer-avatar {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background-color: var(--light-gray-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 0.5rem;
+}
+
+.performer-avatar i {
+    font-size: 2rem;
+    color: var(--dark-color);
+}
+
+.performer-name {
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+}
+
+.performer-score {
+    font-size: 1.25rem;
+    color: var(--primary-color);
+    font-weight: bold;
+}
+
+.first-place {
+    transform: scale(1.2);
+}
+
+.first-place .position {
+    background-color: gold;
+    color: var(--dark-color);
+}
+
+.first-place .performer-avatar {
+    background-color: var(--primary-color);
+}
+
+.first-place .performer-avatar i {
+    color: white;
+}
+
+.second-place .position {
+    background-color: silver;
+    color: var(--dark-color);
+}
+
+.third-place .position {
+    background-color: #cd7f32; /* bronze */
+    color: white;
+}
+
+.leaderboard-table {
+    background-color: white;
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 1rem;
+    text-align: left;
+}
+
+th {
+    background-color: var(--light-color);
+    font-weight: 600;
+}
+
+tr {
+    border-bottom: 1px solid var(--light-gray-color);
+}
+
+tr:last-child {
+    border-bottom: none;
+}
+
+.current-user {
+    background-color: rgba(30, 136, 229, 0.1);
+    font-weight: 600;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 10px;
+    background-color: var(--light-gray-color);
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.progress {
+    height: 100%;
+    background-color: var(--primary-color);
+    border-radius: 5px;
+}
+
+/* Footer */
+footer {
+    background-color: var(--dark-color);
+    color: white;
+    text-align: center;
+    padding: 1rem;
+    margin-top: auto;
+}
+
+/* Media Queries */
+@media (min-width: 768px) {
+    .record-container {
+        grid-template-columns: 2fr 1fr;
+    }
+    
+    .progress-container {
+        grid-template-columns: 2fr 1fr;
+    }
+    
+    .progress-summary {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 767px) {
+    .nav-btn span {
+        display: none;
+    }
+    
+    .nav-btn i {
+        margin-right: 0;
+        font-size: 1.25rem;
+    }
+    
+    .top-performers {
+        gap: 1rem;
+    }
+}
